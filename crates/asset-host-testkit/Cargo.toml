@@ -1,0 +1,31 @@
+[package]
+name = "asset-host-testkit"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "A whole asset host for tests, on a throwaway Postgres and S3"
+publish = false
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[dependencies]
+asset-host-core.workspace = true
+asset-host-server.workspace = true
+axum = { workspace = true, features = ["http1", "tokio"] }
+base64.workspace = true
+image.workspace = true
+mbr-auth-axum = { workspace = true, features = ["oidc"] }
+mbr-auth-testkit = { workspace = true, features = ["http"] }
+mbr-blob-core.workspace = true
+mbr-blob-s3 = { workspace = true, features = ["bucket-admin"] }
+mbr-store-testkit = { workspace = true, features = ["integration"] }
+mbr-testkit.workspace = true
+reqwest.workspace = true
+secrecy.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+sqlx.workspace = true
+tokio = { workspace = true, features = ["net", "rt"] }
+url.workspace = true
+uuid.workspace = true

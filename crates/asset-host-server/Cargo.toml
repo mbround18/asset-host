@@ -1,0 +1,46 @@
+[package]
+name = "asset-host-server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Public reads, uploads, sign-in and the remote MCP of the asset host"
+
+[lints]
+workspace = true
+
+[dependencies]
+asset-host-core.workspace = true
+axum = { workspace = true, features = ["form", "macros", "http1", "http2", "json", "matched-path", "multipart", "query", "tokio"] }
+chrono.workspace = true
+futures-util.workspace = true
+mbr-auth-axum = { workspace = true, features = ["oidc"] }
+mbr-auth-core = { workspace = true, features = ["mem"] }
+mbr-auth-server = { workspace = true, features = ["axum", "mcp", "client-metadata"] }
+mbr-auth-store-postgres = { workspace = true, features = ["server"] }
+mbr-blob-core.workspace = true
+mbr-errors = { workspace = true, features = ["axum"] }
+mbr-mcp-http.workspace = true
+mbr-server-layers = { workspace = true, features = ["rate-limit"] }
+mbr-store-postgres = { workspace = true, features = ["postgres"] }
+rmcp.workspace = true
+schemars.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+sqlx.workspace = true
+subtle.workspace = true
+thiserror.workspace = true
+tokio = { workspace = true, features = ["rt", "sync", "time"] }
+tower-http.workspace = true
+tracing.workspace = true
+url.workspace = true
+uuid.workspace = true
+
+[build-dependencies]
+mbr-store-postgres = { workspace = true, features = ["postgres"] }
+
+[dev-dependencies]
+mbr-blob-core.workspace = true
+asset-host-testkit.workspace = true
+reqwest.workspace = true
+tokio = { workspace = true, features = ["macros", "rt-multi-thread"] }

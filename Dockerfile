@@ -11,7 +11,9 @@ RUN cargo chef prepare --recipe-path recipe.json --bin asset-host
 
 FROM chef AS builder
 COPY --from=planner /app/recipe.json recipe.json
-RUN cargo chef cook --release --locked --recipe-path recipe.json --bin asset-host
+# Not --locked: the recipe leaves out the other programs, so cargo drops their entries from the lock
+# file. The versions stay as they are, and the build below checks the real file.
+RUN cargo chef cook --release --recipe-path recipe.json --bin asset-host
 COPY . .
 RUN cargo build --release --locked --bin asset-host
 

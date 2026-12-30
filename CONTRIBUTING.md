@@ -60,6 +60,16 @@ Uploading is plain HTTP rather than GraphQL, because it moves files. The tools a
 Add it to `Kind` and `Format` in `asset-host-core`, with its address prefix, its allowed types and a
 check. The compiler points to the places that need a decision.
 
+## CI and the image
+
+Every pull request runs `make lint` and `make test`, then builds the image and starts it against the
+services of `make dev-up`. A push to `main` does the same and then publishes the image to
+`ghcr.io/mbround18/asset-host` as `sha-<commit>` and `latest`. To try the image yourself:
+
+```sh
+make image dev-up image-check
+```
+
 ## Conventions
 
 - Every commit is signed.

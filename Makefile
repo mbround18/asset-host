@@ -1,20 +1,29 @@
+IMAGE ?= asset-host:local
 GC_DAYS ?= 14
 GC_DOCKER_KEEP ?= 40GB
 PAINTER_MODELS ?= $(HOME)/.cache/asset-host/models
 export PAINTER_MODELS
 
-.PHONY: build check test dev-up dev-run dev-down painter painter-models painter-stop gc gc-incremental gc-build-dir
+.PHONY: build check lint test image image-check dev-up dev-run dev-down painter painter-models painter-stop gc gc-incremental gc-build-dir
 
 build: gc
 	cargo build --workspace
 
-check:
+check: lint test
+
+lint:
 	cargo fmt --all --check
 	cargo clippy --workspace --all-targets -- -D warnings
-	$(MAKE) test
 
 test:
 	cargo test --workspace
+
+image:
+	docker build -t $(IMAGE) .
+
+# Whether the image starts and reaches its services. Needs `make dev-up`.
+image-check:
+	scripts/check-image.sh $(IMAGE)
 
 # A disposable Postgres, S3 and Keycloak to try the server with. People: ada, ben and eve (who may
 # not upload); each password is the name.

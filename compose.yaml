@@ -2,6 +2,7 @@
 # docs/guides/self-hosting.md for what to put into .env.
 services:
   asset-host:
+    image: ghcr.io/mbround18/asset-host:${ASSET_HOST_VERSION:-latest}
     build: .
     restart: ${RESTART_POLICY:-no}
     env_file: .env

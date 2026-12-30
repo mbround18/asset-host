@@ -19,8 +19,9 @@ Settled on 2026-12-29. The decisions are at the end.
 |---|---|
 | `crates/asset-host-core` | Kinds, ids, file checks, metadata stripping, ownership rules. No HTTP, S3 or SQL. |
 | `crates/asset-host-client` | Signs in and uploads. Used by the companion, and by any later worker or CLI. |
-| `crates/asset-host-generate` | Picks a generator and holds the GPU rules. No knowledge of uploads. |
+| `crates/asset-host-companion` | The companion's tools, and the painter that holds the GPU rules. |
 | `crates/asset-host-server` | Public reads, upload API, remote MCP, sign-in. |
+| `crates/asset-host-testkit` | A whole host with disposable Postgres and S3, for tests. |
 | `apps/asset-host` | Starts the server. Needs no GPU. |
 | `apps/asset-host-mcp` | The companion: a local MCP server. |
 

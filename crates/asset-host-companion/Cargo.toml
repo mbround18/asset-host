@@ -1,0 +1,32 @@
+[package]
+name = "asset-host-companion"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "The tools a person's own computer adds: uploading files from it, and making pictures on its GPU"
+
+[lints]
+workspace = true
+
+[dependencies]
+asset-host-client.workspace = true
+asset-host-core.workspace = true
+mbr-imagegen = { workspace = true, features = ["sd-server"] }
+mbr-mcp-core.workspace = true
+rmcp.workspace = true
+schemars.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tempfile.workspace = true
+thiserror.workspace = true
+tokio = { workspace = true, features = ["fs", "rt", "sync", "time"] }
+tracing.workspace = true
+url.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+asset-host-testkit.workspace = true
+mbr-imagegen = { workspace = true, features = ["mem"] }
+mbr-mcp-testkit.workspace = true
+reqwest.workspace = true
+tokio = { workspace = true, features = ["macros", "rt-multi-thread"] }

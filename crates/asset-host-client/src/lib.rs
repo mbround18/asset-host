@@ -122,13 +122,12 @@ impl Client {
             ("after", after.map(|a| a.to_string())),
             ("limit", limit.map(|l| l.to_string())),
         ];
-        let mut path = url::form_urlencoded::Serializer::new("/api/assets?".to_owned());
-        for (name, value) in which {
-            if let Some(value) = value {
-                path.append_pair(name, &value);
-            }
-        }
-        read(self.ask(Method::GET, &path.finish(), |r| r).await?).await
+        let path = {
+            let mut path = url::form_urlencoded::Serializer::new("/api/assets?".to_owned());
+            path.extend_pairs(which.iter().filter_map(|(name, value)| Some((name, value.as_ref()?))));
+            path.finish()
+        };
+        read(self.ask(Method::GET, &path, |r| r).await?).await
     }
 
     /// Replaces all labels.

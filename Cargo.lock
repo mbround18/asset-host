@@ -157,6 +157,29 @@ dependencies = [
 ]
 
 [[package]]
+name = "asset-host-companion"
+version = "0.1.0"
+dependencies = [
+ "asset-host-client",
+ "asset-host-core",
+ "asset-host-testkit",
+ "mbr-imagegen",
+ "mbr-mcp-core",
+ "mbr-mcp-testkit",
+ "reqwest",
+ "rmcp",
+ "schemars 1.2.3",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "thiserror",
+ "tokio",
+ "tracing",
+ "url",
+ "uuid",
+]
+
+[[package]]
 name = "asset-host-core"
 version = "0.1.0"
 dependencies = [
@@ -168,6 +191,22 @@ dependencies = [
  "thiserror",
  "url",
  "uuid",
+]
+
+[[package]]
+name = "asset-host-mcp"
+version = "0.1.0"
+dependencies = [
+ "asset-host-client",
+ "asset-host-companion",
+ "clap",
+ "mbr-imagegen",
+ "mbr-mcp-core",
+ "mbr-mcp-testkit",
+ "serde_json",
+ "tempfile",
+ "tokio",
+ "url",
 ]
 
 [[package]]
@@ -678,6 +717,16 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "bf88ba1141d185c399bee5288d850d63b8369520c1eafc32a0430b5b6c287bf4"
 dependencies = [
  "tinyvec",
+]
+
+[[package]]
+name = "bstr"
+version = "1.14.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a680398c10c7bc0488067c4612226ea905a85f607134b69f3068d505d58c4214"
+dependencies = [
+ "memchr",
+ "serde_core",
 ]
 
 [[package]]
@@ -2683,6 +2732,44 @@ dependencies = [
 ]
 
 [[package]]
+name = "mbr-imagegen"
+version = "0.6.7"
+source = "git+https://github.com/mbround18/mbround18-shared?tag=v0.6.7#a6ebb506473badd89f0d4e6bf2d10a55ec0d6aac"
+dependencies = [
+ "base64 0.23.1",
+ "bytes",
+ "getrandom 0.4.4",
+ "hex",
+ "mbr-health",
+ "reqwest",
+ "rustls",
+ "serde_json",
+ "sha2 0.11.3",
+ "thiserror",
+ "tokio",
+ "tokio-util",
+ "tracing",
+ "url",
+]
+
+[[package]]
+name = "mbr-mcp-core"
+version = "0.6.7"
+source = "git+https://github.com/mbround18/mbround18-shared?tag=v0.6.7#a6ebb506473badd89f0d4e6bf2d10a55ec0d6aac"
+dependencies = [
+ "clap",
+ "mbr-server",
+ "rmcp",
+ "schemars 1.2.3",
+ "serde",
+ "serde_json",
+ "thiserror",
+ "tokio",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
 name = "mbr-mcp-http"
 version = "0.6.7"
 source = "git+https://github.com/mbround18/mbround18-shared?tag=v0.6.7#a6ebb506473badd89f0d4e6bf2d10a55ec0d6aac"
@@ -2695,6 +2782,20 @@ dependencies = [
  "thiserror",
  "tower",
  "tracing",
+]
+
+[[package]]
+name = "mbr-mcp-testkit"
+version = "0.6.7"
+source = "git+https://github.com/mbround18/mbround18-shared?tag=v0.6.7#a6ebb506473badd89f0d4e6bf2d10a55ec0d6aac"
+dependencies = [
+ "rmcp",
+ "serde",
+ "serde_json",
+ "similar",
+ "tempfile",
+ "thiserror",
+ "tokio",
 ]
 
 [[package]]
@@ -3862,6 +3963,7 @@ dependencies = [
  "schemars 1.2.3",
  "serde",
  "serde_json",
+ "serde_path_to_error",
  "sse-stream",
  "thiserror",
  "tokio",
@@ -4357,6 +4459,15 @@ name = "simdutf8"
 version = "0.1.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e3a9fe34e3e7a50316060351f37187a3f546bce95496156754b601a5fa71b76e"
+
+[[package]]
+name = "similar"
+version = "3.3.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2bfe70f49889649adf3570fc2c89c7c8a858f05539d5b5befe3707c66483f24e"
+dependencies = [
+ "bstr",
+]
 
 [[package]]
 name = "simple_asn1"

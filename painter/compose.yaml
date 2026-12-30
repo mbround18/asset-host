@@ -1,0 +1,29 @@
+# The picture generator for your own computer: FLUX.2 klein 4B on an NVIDIA GPU, through
+# stable-diffusion.cpp. The models are fetched by fetch-models.sh. It only listens on this computer.
+name: asset-host-painter
+services:
+  sd-server:
+    image: ghcr.io/leejet/stable-diffusion.cpp@sha256:1651162bfcaae4d80114145500658ecd073666bb4c0da0f78a80f9261a27e720
+    restart: ${RESTART_POLICY:-no}
+    entrypoint: ["/sd-server"]
+    command:
+      - --diffusion-model
+      - /models/flux-2-klein-4b-Q8_0.gguf
+      - --vae
+      - /models/flux2-klein-vae.safetensors
+      - --llm
+      - /models/Qwen3-4B-Q8_0.gguf
+      - --listen-ip
+      - 0.0.0.0
+      - --listen-port
+      - "8080"
+      - --offload-to-cpu
+      - --mmap
+      - --attn-type
+      - "off,diffusion=flash"
+    ports: ["127.0.0.1:${PAINTER_PORT:-8086}:8080"]
+    volumes: ["${PAINTER_MODELS:-${HOME}/.cache/asset-host/models}:/models:ro"]
+    deploy:
+      resources:
+        reservations:
+          devices: [{ driver: nvidia, count: 1, capabilities: [gpu] }]

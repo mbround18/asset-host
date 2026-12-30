@@ -163,6 +163,8 @@ dependencies = [
  "asset-host-client",
  "asset-host-core",
  "asset-host-testkit",
+ "base64 0.23.1",
+ "image",
  "mbr-imagegen",
  "mbr-mcp-core",
  "mbr-mcp-testkit",

@@ -1,0 +1,23 @@
+[package]
+name = "asset-host-mcp"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "The asset host's companion: an MCP server on your own computer"
+
+[lints]
+workspace = true
+
+[dependencies]
+asset-host-client.workspace = true
+asset-host-companion.workspace = true
+clap.workspace = true
+mbr-imagegen = { workspace = true, features = ["sd-server"] }
+mbr-mcp-core = { workspace = true, features = ["server"] }
+tokio = { workspace = true, features = ["macros", "rt-multi-thread"] }
+url.workspace = true
+
+[dev-dependencies]
+mbr-mcp-testkit.workspace = true
+serde_json.workspace = true
+tempfile.workspace = true

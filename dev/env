@@ -1,0 +1,17 @@
+# Settings of the server for dev/compose.yaml. Public passwords, for local use only.
+HOST=127.0.0.1
+PORT=8088
+PUBLIC_ORIGIN=http://localhost:8088
+DATABASE_URL=postgres://asset_host:local-only@127.0.0.1:55432/asset_host
+OIDC_ISSUER=http://localhost:58080/realms/dev
+OIDC_CLIENT_ID=asset-host
+OIDC_CLIENT_SECRET=local-only
+OIDC_CLAIMS_PRESET=keycloak
+OIDC_ROLE_REQUIRED=uploader
+S3_ENDPOINT=http://127.0.0.1:59000
+S3_BUCKET=generated-assets
+S3_ACCESS_KEY_ID=local-only
+S3_SECRET_ACCESS_KEY=local-only-secret
+S3_REGION=us-east-1
+S3_ALLOW_HTTP=true
+S3_PATH_STYLE=true

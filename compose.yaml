@@ -1,4 +1,30 @@
+# The asset host with its own Postgres. Storage and sign-in are yours to bring, see
+# docs/guides/self-hosting.md for what to put into .env.
 services:
   asset-host:
     build: .
     restart: ${RESTART_POLICY:-no}
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://asset_host:${POSTGRES_PASSWORD:?set it in .env}@postgres/asset_host
+      # The database is only reachable inside this project's network.
+      DATABASE_ALLOW_PLAINTEXT: "true"
+    ports: ["${LISTEN:-127.0.0.1:8080}:8080"]
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  postgres:
+    image: postgres:18-alpine
+    restart: ${RESTART_POLICY:-no}
+    environment:
+      POSTGRES_USER: asset_host
+      POSTGRES_DB: asset_host
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set it in .env}
+    volumes: ["postgres:/var/lib/postgresql"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U asset_host"]
+      interval: 5s
+      retries: 10
+
+volumes:
+  postgres:

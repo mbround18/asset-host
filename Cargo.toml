@@ -7,6 +7,57 @@ version = "0.1.0"
 edition = "2024"
 license = "BSD-3-Clause"
 
+[workspace.dependencies]
+asset-host-client = { path = "crates/asset-host-client" }
+asset-host-companion = { path = "crates/asset-host-companion" }
+asset-host-core = { path = "crates/asset-host-core" }
+asset-host-server = { path = "crates/asset-host-server" }
+asset-host-testkit = { path = "crates/asset-host-testkit" }
+mbr-auth-axum = { git = "https://github.com/mbround18/mbround18-shared", tag = "v0.6.7", default-features = false }
+mbr-auth-core = { git = "https://github.com/mbround18/mbround18-shared", tag = "v0.6.7", default-features = false }
+mbr-auth-providers = { git = "https://github.com/mbround18/mbround18-shared", tag = "v0.6.7", default-features = false }
+mbr-auth-server = { git = "https://github.com/mbround18/mbround18-shared", tag = "v0.6.7", default-features = false }
+mbr-auth-store-postgres = { git = "https://github.com/mbround18/mbround18-shared", tag = "v0.6.7", default-features = false }
+mbr-auth-testkit = { git = "https://github.com/mbround18/mbround18-shared", tag = "v0.6.7", default-features = false }
+mbr-blob-core = { git = "https://github.com/mbround18/mbround18-shared", tag = "v0.6.7", default-features = false }
+mbr-blob-s3 = { git = "https://github.com/mbround18/mbround18-shared", tag = "v0.6.7", default-features = false }
+mbr-config = { git = "https://github.com/mbround18/mbround18-shared", tag = "v0.6.7", default-features = false }
+mbr-errors = { git = "https://github.com/mbround18/mbround18-shared", tag = "v0.6.7", default-features = false }
+mbr-health = { git = "https://github.com/mbround18/mbround18-shared", tag = "v0.6.7", default-features = false }
+mbr-imagegen = { git = "https://github.com/mbround18/mbround18-shared", tag = "v0.6.7", default-features = false }
+mbr-mcp-core = { git = "https://github.com/mbround18/mbround18-shared", tag = "v0.6.7", default-features = false }
+mbr-mcp-http = { git = "https://github.com/mbround18/mbround18-shared", tag = "v0.6.7", default-features = false }
+mbr-mcp-testkit = { git = "https://github.com/mbround18/mbround18-shared", tag = "v0.6.7", default-features = false }
+mbr-server = { git = "https://github.com/mbround18/mbround18-shared", tag = "v0.6.7", default-features = false }
+mbr-server-layers = { git = "https://github.com/mbround18/mbround18-shared", tag = "v0.6.7", default-features = false }
+mbr-store-postgres = { git = "https://github.com/mbround18/mbround18-shared", tag = "v0.6.7", default-features = false }
+mbr-store-testkit = { git = "https://github.com/mbround18/mbround18-shared", tag = "v0.6.7", default-features = false }
+mbr-telemetry = { git = "https://github.com/mbround18/mbround18-shared", tag = "v0.6.7", default-features = false }
+mbr-testkit = { git = "https://github.com/mbround18/mbround18-shared", tag = "v0.6.7", default-features = false }
+axum = { version = "0.8.9", default-features = false }
+base64 = "0.22"
+bytes = "1"
+chrono = { version = "0.4.46", default-features = false, features = ["clock", "serde"] }
+clap = { version = "4.6.10", features = ["derive", "env"] }
+futures-util = { version = "0.3", default-features = false, features = ["std"] }
+image = { version = "0.25.10", default-features = false, features = ["png", "jpeg", "webp"] }
+reqwest = { version = "0.13.5", default-features = false, features = ["rustls", "json", "form", "multipart", "stream"] }
+rmcp = { version = "3.17", default-features = false, features = ["server", "macros", "schemars"] }
+schemars = { version = "1.2.3", features = ["uuid1"] }
+secrecy = "0.10.3"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+sha2 = "0.10"
+sqlx = { version = "0.9.1", default-features = false, features = ["postgres", "runtime-tokio", "chrono", "uuid", "json", "migrate", "macros"] }
+subtle = "2.6"
+tempfile = "3"
+thiserror = "2.0.27"
+tokio = "1.55.1"
+tower-http = { version = "0.7.1", features = ["limit", "timeout"] }
+tracing = "0.1.45"
+url = { version = "2.5.9", features = ["serde"] }
+uuid = { version = "1.30.0", features = ["v4", "serde"] }
+
 [workspace.lints.rust]
 unsafe_code = "forbid"
 

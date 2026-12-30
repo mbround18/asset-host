@@ -3,7 +3,7 @@
 name: asset-host-dev
 services:
   postgres:
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     restart: ${RESTART_POLICY:-no}
     environment: { POSTGRES_USER: asset_host, POSTGRES_PASSWORD: local-only, POSTGRES_DB: asset_host }
     ports: ["127.0.0.1:55432:5432"]

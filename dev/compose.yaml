@@ -17,7 +17,7 @@ services:
     ports: ["127.0.0.1:59000:9000"]
 
   keycloak:
-    image: quay.io/keycloak/keycloak:26.6
+    image: quay.io/keycloak/keycloak:26.8
     restart: ${RESTART_POLICY:-no}
     command: [start-dev, --import-realm]
     ports: ["127.0.0.1:58080:8080"]

@@ -35,7 +35,8 @@ The sign-in renews itself. It ends after 90 days without use, or when you discon
 | Tool | What it does |
 |---|---|
 | `upload_image` | Uploads a png, jpeg or webp from your disk, with labels such as `portrait` or `map` |
-| `generate_image` | Makes a picture from a description, and uploads it |
+| `generate_image` | Makes a picture from a description. As a draft, it's shown and stays on your computer. Otherwise it's uploaded at once |
+| `upload_draft` | Uploads the draft you chose, with its description, seed and labels |
 | `list_assets` | Lists your files, newest first |
 | `set_labels` | Replaces the labels of a file |
 | `delete_asset` | Deletes one file for good, after you've said yes. Copies in caches can stay for a day |
@@ -45,16 +46,35 @@ The description and the seed of a made picture are kept with it. Only you can se
 
 ## Make pictures on your GPU
 
-You need an NVIDIA card (tested with 24 GB), Docker with the NVIDIA container toolkit, and about 9 GB
-for the models.
+You need an NVIDIA card (tested with 24 GB) and Docker with the NVIDIA container toolkit. Download the
+generator and its models once. That's about 14 GB, and it never happens without this command:
 
 ```sh
-make painter-models   # once: downloads FLUX.2 klein 4B and checks it
-make painter          # starts the generator, only reachable from this computer
-make painter-stop     # gives the memory back
+asset-host-mcp fetch-generator
 ```
 
-If you have the model files already, set `PAINTER_MODELS` to their folder.
+If you have the model files already, name their folder with `--models` or `ASSET_HOST_MODELS`, in
+your MCP client's settings too.
+
+Then ask for a picture, from any project. For one good picture, Claude makes a few drafts, looks at
+them, and uploads the best. Say so if you want to choose yourself.
+
+**Drafts** need no sign-in, and nothing is uploaded until one is chosen. They're in
+`~/.cache/asset-host/drafts`. An uploaded draft is removed from there. The others are removed after a
+week, or when there are more than 100.
+
+**The generator** starts when a picture is asked for. The first one can take a few minutes, because
+the models are read from disk. It stops after 10 minutes without work, even if Claude is closed by
+then. It's a container called `asset-host-generator-8086` that only your computer can reach. A
+generator that you started yourself is used as it is, and never stopped.
+
+If the card is busy, you get a message instead of a picture:
+
+| Message | What to do |
+|---|---|
+| Other pictures are being made | Wait. Pictures are made one at a time |
+| Too little memory is free | Close what uses the card, such as a game or another model |
+| Another program is using the GPU | Wait for the program that holds the file from `--gpu-lock` |
 
 ## Settings
 
@@ -62,9 +82,12 @@ If you have the model files already, set `PAINTER_MODELS` to their folder.
 |---|---|---|
 | `--host` | `ASSET_HOST_URL` | The asset host. Has to be https, except on your own computer |
 | `--folder` | `ASSET_HOST_FOLDER` | Where the sign-in is kept. `~/.config/asset-host` if not set |
-| `--generator` | `ASSET_HOST_GENERATOR_URL` | A stable-diffusion.cpp `sd-server`. `http://127.0.0.1:8086` if not set |
+| `--generator` | `ASSET_HOST_GENERATOR_URL` | A stable-diffusion.cpp `sd-server`. `http://127.0.0.1:8086` if not set. Only one on your own computer is started for you |
 | `--generator-name` | `ASSET_HOST_GENERATOR_NAME` | What to note as the generator, if you use another model |
-| `--gpu-lock` | `ASSET_HOST_GPU_LOCK` | A file to lock while making a picture, so that programs using the same file take turns |
+| `--models` | `ASSET_HOST_MODELS` | The folder with the model files. `~/.cache/asset-host/models` if not set |
+| `--idle-seconds` | `ASSET_HOST_GENERATOR_IDLE_SECONDS` | How long the generator stays on without work. 600 if not set |
+| `--no-start` | `ASSET_HOST_GENERATOR_NO_START` | Never start the generator |
+| `--gpu-lock` | `ASSET_HOST_GPU_LOCK` | A file to lock while making a picture, so that programs using the same file take turns. Not set by default |
 | `--read-only` | `ASSET_HOST_MCP_READ_ONLY` | Only listing and signing in work |
 
 ## Without the companion

@@ -1,6 +1,6 @@
 //! Signing in the way programs on a person's own computer do (RFC 8252): the browser goes to the
 //! host, and comes back to a port that only this computer can reach.
-// TODO(shared): native-sign-in
+// TODO(shared): 2026-12-30-native-sign-in
 
 use std::time::Duration;
 

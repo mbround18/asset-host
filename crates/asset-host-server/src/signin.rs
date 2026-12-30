@@ -1,6 +1,6 @@
 //! Signing in with a browser. The shared crate does the sign-in itself; this lets only the needed
 //! requests through to it and ties each sign-in to the browser it began in.
-// TODO(shared): sign-in-limits
+// TODO(shared): 2026-12-28-sign-in-limits
 
 use axum::{
     extract::Request,

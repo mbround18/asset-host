@@ -1,5 +1,6 @@
 //! The tokens on this computer. A refresh token works once, and using an old one ends the whole
 //! sign-in, so programs that run side by side take turns through a lock on the disk.
+// TODO(shared): 2026-12-30-native-sign-in
 
 use std::{
     fs::{self, File, OpenOptions},

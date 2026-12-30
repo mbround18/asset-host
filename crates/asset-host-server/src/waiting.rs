@@ -1,6 +1,6 @@
 //! Sign-ins that have begun and aren't finished. Anyone can begin one, so there's room for so many
 //! and no more.
-// TODO(shared): sign-in-limits
+// TODO(shared): 2026-12-28-sign-in-limits
 
 use std::{
     collections::VecDeque,

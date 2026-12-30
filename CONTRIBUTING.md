@@ -8,18 +8,57 @@ You need:
 
 ```sh
 make build   # also runs make gc first
-make check   # lint, build and test: what CI runs
+make check   # format, lint and test
 ```
+
+`make check` starts disposable containers for Postgres and S3, and needs no GPU.
+
+### Trying it for real
+
+```sh
+make dev-up     # Postgres, S3 and Keycloak, all disposable
+make dev-run    # the server on http://localhost:8088
+cargo run -p asset-host-mcp -- --host http://localhost:8088 sign-in
+make dev-down
+```
+
+The people are `ada` and `ben`, who may upload, and `eve`, who may not. Each password is the name.
+The ports are 8088, 55432, 58080 and 59000.
 
 ## Layout
 
-- `apps/asset-host`: the binary. A thin layer that wires the libraries together.
-- `crates/asset-host-core`: library code and business logic.
-- `docs/guides`: user-facing guides.
+| Folder | What's in it |
+|---|---|
+| `apps/asset-host` | The server's binary: reads the settings and connects everything |
+| `apps/asset-host-mcp` | The companion's binary |
+| `crates/asset-host-core` | Kinds, addresses, labels, and the checking and cleaning of files. No HTTP, S3 or SQL |
+| `crates/asset-host-server` | Public reads, the upload API, the remote MCP, the sign-in pages, and the database |
+| `crates/asset-host-client` | Signs in from a computer and calls the API |
+| `crates/asset-host-companion` | The companion's tools, and making pictures |
+| `crates/asset-host-testkit` | A whole host for tests, with a stand-in sign-in provider |
+| `dev`, `painter` | Compose files: the local setup above, and the picture generator |
+| `docs/architecture.md` | How it fits together, and what was decided |
+| `docs/guides` | Guides for users |
 
-To use the core crate from the binary: `cargo add -p asset-host --path crates/asset-host-core`.
+Entry points live in `apps/`. Everything reusable lives in `crates/`, so replacing an app means little
+rewriting. Storage, sign-in and generation come from
+[mbround18-shared](https://github.com/mbround18/mbround18-shared), which we depend on by tag. Code
+marked `TODO(shared)` is a stopgap that's proposed there.
 
-Entry points live in `apps/`. Everything reusable lives in `crates/`, so replacing an app means little rewriting. Core logic talks to infrastructure through interfaces (ports), with adapters behind them.
+Uploading is plain HTTP rather than GraphQL, because it moves files. The tools are MCP.
+
+### Rules that tests hold on to
+
+- The tenant of a request comes from its token, never from a parameter. Somebody else's asset answers
+  "no such asset".
+- What a file is gets decided by its bytes, and it's decoded once before it's stored.
+- Every stored picture is stripped of hidden data, without recompressing.
+- Reading needs neither a sign-in nor the database.
+
+### Adding a kind of file
+
+Add it to `Kind` and `Format` in `asset-host-core`, with its address prefix, its allowed types and a
+check. The compiler points to the places that need a decision.
 
 ## Conventions
 

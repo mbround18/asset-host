@@ -1,0 +1,11 @@
+[package]
+name = "asset-host"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "The asset host server"
+
+[lints]
+workspace = true
+
+[dependencies]

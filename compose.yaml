@@ -1,0 +1,4 @@
+services:
+  asset-host:
+    build: .
+    restart: ${RESTART_POLICY:-no}

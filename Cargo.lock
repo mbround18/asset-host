@@ -142,7 +142,7 @@ version = "0.1.0"
 dependencies = [
  "asset-host-core",
  "asset-host-testkit",
- "base64 0.22.1",
+ "base64 0.23.1",
  "bytes",
  "reqwest",
  "serde",
@@ -250,7 +250,7 @@ dependencies = [
  "asset-host-core",
  "asset-host-server",
  "axum",
- "base64 0.22.1",
+ "base64 0.23.1",
  "image",
  "mbr-auth-axum",
  "mbr-auth-testkit",

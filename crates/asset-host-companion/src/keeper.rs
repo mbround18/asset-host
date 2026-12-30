@@ -3,12 +3,16 @@ use std::{future::Future, pin::Pin, sync::Arc, time::Duration};
 use mbr_imagegen::{DynImageGenerator, GenerateError, ImageGenerator as _};
 use tokio::time::{Instant, sleep};
 
-use crate::Unpainted;
+use crate::{Unpainted, Wish};
 
 /// Reading the models from a slow disk takes a while the first time.
 const LONGEST_START: Duration = Duration::from_secs(300);
-/// What the card needs to have free for a picture of the largest size, in MB.
-const MEMORY: u64 = 8000;
+
+/// What the card needs to have free, in MB. Measured with the models in ordinary memory: 5400 for
+/// 1024x1024, and 13700 for 2048x2048.
+fn memory_for(width: u32, height: u32) -> u64 {
+    3000 + u64::from(width) * u64::from(height) * 3 / 1000
+}
 
 pub type Later<'a, T> = Pin<Box<dyn Future<Output = T> + Send + 'a>>;
 
@@ -50,12 +54,12 @@ impl Keeper {
 
     /// Makes sure that the generator answers. Only call this while holding the turn: then nobody
     /// else starts one, and the idle one can't stop.
-    pub(crate) async fn ready(&self, generator: &DynImageGenerator) -> Result<(), Unpainted> {
+    pub(crate) async fn ready(&self, generator: &DynImageGenerator, wish: &Wish) -> Result<(), Unpainted> {
         match generator.health().await {
             Ok(()) => {
                 // One that the person started looks after its own memory.
                 if self.runner.state().await == Ok(State::Running) {
-                    self.memory().await?;
+                    self.memory(wish).await?;
                 }
                 return Ok(());
             }
@@ -69,7 +73,7 @@ impl Keeper {
         if let Some(missing) = self.runner.missing().await.map_err(Unpainted::Start)? {
             return Err(Unpainted::Missing(missing));
         }
-        self.memory().await?;
+        self.memory(wish).await?;
         if left != State::Absent {
             self.runner.remove().await.map_err(Unpainted::Start)?;
         }
@@ -92,14 +96,11 @@ impl Keeper {
         Err(Unpainted::Start(format!("it didn't answer within {} minutes: {said}", LONGEST_START.as_secs() / 60)))
     }
 
-    async fn memory(&self) -> Result<(), Unpainted> {
+    async fn memory(&self, wish: &Wish) -> Result<(), Unpainted> {
+        let needed = memory_for(wish.width, wish.height);
         match self.runner.free_memory().await {
-            Some(free) if free < MEMORY => Err(Unpainted::Memory { free }),
+            Some(free) if free < needed => Err(Unpainted::Memory { free, needed }),
             _ => Ok(()),
         }
     }
-}
-
-impl Unpainted {
-    pub(crate) const MEMORY: u64 = MEMORY;
 }

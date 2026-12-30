@@ -73,7 +73,7 @@ If the card is busy, you get a message instead of a picture:
 | Message | What to do |
 |---|---|
 | Other pictures are being made | Wait. Pictures are made one at a time |
-| Too little memory is free | Close what uses the card, such as a game or another model |
+| Too little memory is free | Close what uses the card, such as a game or another model, or ask for a smaller picture. 1024x1024 needs about 6 GB, and 2048x2048 about 16 GB |
 | Another program is using the GPU | Wait for the program that holds the file from `--gpu-lock` |
 
 ## Settings

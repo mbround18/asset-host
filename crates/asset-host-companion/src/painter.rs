@@ -50,11 +50,10 @@ pub enum Unpainted {
     )]
     GpuBusy(PathBuf),
     #[error(
-        "the graphics card has only {free} MB of memory free, and a picture needs about {} MB. Something else is \
-         using it. Try again when that's done",
-        Self::MEMORY
+        "the graphics card has only {free} MB of memory free, and a picture of this size needs about {needed} MB. Something else is \
+         using it. Try a smaller picture, or try again when that's done"
     )]
-    Memory { free: u64 },
+    Memory { free: u64, needed: u64 },
     #[error("the picture generator isn't running, and this program was told not to start it, or can't start it there")]
     NotRunning,
     #[error("the picture generator can't start, because this isn't on the computer yet: {0}")]
@@ -139,7 +138,7 @@ impl Painter {
             None => None,
         };
         match &self.keeper {
-            Some(keeper) => keeper.ready(&self.generator).await?,
+            Some(keeper) => keeper.ready(&self.generator, wish).await?,
             None => self.generator.health().await?,
         }
         let mut request = GenerateRequest::new(prompt, wish.width, wish.height, LARGEST);

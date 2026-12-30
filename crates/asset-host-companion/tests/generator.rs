@@ -221,6 +221,14 @@ async fn a_full_card_is_named_before_and_after_the_start() {
 }
 
 #[tokio::test(start_paused = true)]
+async fn a_larger_picture_needs_more_memory() {
+    let desk = Desk::new(Computer { free: Some(9000), ..off() });
+    desk.paint().await.unwrap();
+    let large = Wish { width: 2048, height: 2048, ..fox() };
+    assert!(desk.painter().paint(&large).await.unwrap_err().to_string().contains("9000 MB"));
+}
+
+#[tokio::test(start_paused = true)]
 async fn a_card_that_cannot_be_measured_is_tried() {
     let desk = Desk::new(Computer { free: None, ..off() });
     desk.paint().await.unwrap();

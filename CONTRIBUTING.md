@@ -55,6 +55,29 @@ Uploading is plain HTTP rather than GraphQL, because it moves files. The tools a
 - Every stored picture is stripped of hidden data, without recompressing.
 - Reading needs neither a sign-in nor the database.
 
+### The picture generator
+
+The companion starts the generator, but the container stops itself. Its first process is
+`crates/asset-host-companion/src/watchdog.sh`, which runs `sd-server` and watches a *turn file* in
+`~/.cache/asset-host/turns`. Every companion locks that file while it makes a picture, and touches it
+before and after. The watchdog stops the server when the file is old enough and it can take the lock.
+
+- Several companions share one generator, and any of them can exit or crash first: the system releases
+  its lock. Nobody counts users, and no program has to stay behind.
+- The watchdog can only stop the server it started. A generator started by hand, or by another
+  project, has no such watchdog. Containers without our label are never touched.
+- We didn't choose a timer in the companion, because it's gone when its session ends, nor a background
+  service, because that's one more thing to install and update.
+- The container isn't started with `--rm`, so its log is there when it fails. The next start removes it.
+- The image and the options are read from `painter/compose.yaml`, so `make painter` runs the same.
+
+Before a start, and before each picture on a generator we started, the card's free memory is checked,
+so a busy card gives a message. There's no default for `--gpu-lock`. ThunderForge's `heavy.lock` was
+considered: it guards builds and browser tests that need the processor and memory, not the graphics
+card, and is held for many minutes, so pictures would wait for no reason. Whoever wants that can set it.
+
+The tests use a stand-in generator and a stand-in for Docker, so CI needs neither.
+
 ### Adding a kind of file
 
 Add it to `Kind` and `Format` in `asset-host-core`, with its address prefix, its allowed types and a

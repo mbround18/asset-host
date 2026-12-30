@@ -99,8 +99,10 @@ companion only knows the address of that server, so another model is a matter of
 file in `painter/` runs one from model files on disk, which it can only read. It keeps the weights in
 ordinary memory and moves them to the GPU while it draws.
 
-The companion holds a lock file while it draws, so that several Claude sessions and other projects
-that use the same file take turns. The companion itself builds and uploads without an NVIDIA card.
+The companion holds a lock file while it draws, so that several Claude sessions take turns. It starts
+the generator when it's needed, and the container stops itself when it's idle (see
+[CONTRIBUTING](../CONTRIBUTING.md#the-picture-generator)). Drafts stay on the computer until one is
+chosen. The companion itself builds and uploads without an NVIDIA card.
 
 ## Video, later
 

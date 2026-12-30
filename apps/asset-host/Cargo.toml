@@ -9,3 +9,18 @@ description = "The asset host server"
 workspace = true
 
 [dependencies]
+asset-host-core.workspace = true
+asset-host-server.workspace = true
+axum = { workspace = true, features = ["tokio"] }
+clap.workspace = true
+mbr-auth-axum = { workspace = true, features = ["oidc", "providers"] }
+mbr-auth-providers = { workspace = true, features = ["oidc"] }
+mbr-blob-s3.workspace = true
+mbr-config = { workspace = true, features = ["clap"] }
+mbr-health.workspace = true
+mbr-server = { workspace = true, features = ["health", "telemetry"] }
+mbr-store-postgres = { workspace = true, features = ["postgres"] }
+mbr-telemetry = { workspace = true, features = ["otlp-grpc", "otlp-http", "json"] }
+tokio = { workspace = true, features = ["macros", "net", "rt-multi-thread"] }
+tracing.workspace = true
+url.workspace = true

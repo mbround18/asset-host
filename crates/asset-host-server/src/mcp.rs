@@ -1,5 +1,6 @@
 //! The remote MCP server at `/mcp`. Files never go through it: it hands out an address to upload to.
 
+use asset_host_core::About;
 use mbr_auth_server::{GrantIdentity, mcp::mcp_scopes};
 use mbr_mcp_http::identity_from_context;
 use rmcp::{
@@ -14,7 +15,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::json;
 use uuid::Uuid;
 
-use crate::assets::{About, Assets, Person, Problem};
+use crate::assets::{Assets, Person, Problem};
 
 #[derive(Clone)]
 pub(crate) struct Desk {

@@ -3,11 +3,10 @@
 
 use std::{sync::Arc, time::Duration};
 
-use asset_host_core::{Address, Format, Labels, Limits, Refused, UnusableLabel, check};
+use asset_host_core::{About, Address, Asset, Format, Generated, Labels, Limits, Refused, UnusableLabel, check};
 use chrono::{DateTime, Utc};
 use futures_util::{StreamExt as _, stream};
 use mbr_blob_core::{BlobError, BlobKey, BlobStoreDyn, Body, PutOptions};
-use serde::{Deserialize, Serialize};
 use sha2::{Digest as _, Sha256};
 use sqlx::{PgPool, types::Json};
 use tokio::sync::{OwnedSemaphorePermit, Semaphore};
@@ -28,38 +27,6 @@ pub(crate) const MAY_BE_KEPT: &str = "public, max-age=86400";
 pub struct Person {
     pub tenant: String,
     pub program: String,
-}
-
-/// What the uploader says about a file.
-#[derive(Debug, Clone, Default, Serialize, Deserialize, schemars::JsonSchema)]
-#[serde(default, deny_unknown_fields)]
-pub struct About {
-    /// Words to find it by, such as `portrait` or `map`.
-    pub labels: Vec<String>,
-    /// How it was made, if a model made it. Only the owner sees this.
-    pub generated: Option<Generated>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize, schemars::JsonSchema)]
-#[serde(deny_unknown_fields)]
-pub struct Generated {
-    pub generator: String,
-    pub prompt: String,
-    pub seed: Option<u64>,
-}
-
-/// An asset as its owner sees it.
-#[derive(Debug, Clone, Serialize)]
-pub struct Asset {
-    pub id: Uuid,
-    pub url: Url,
-    pub content_type: &'static str,
-    pub bytes: i64,
-    pub width: i32,
-    pub height: i32,
-    pub labels: Vec<String>,
-    pub generated: Option<Generated>,
-    pub created_at: DateTime<Utc>,
 }
 
 /// What can go wrong. Except for `Broken`, the text is meant for whoever asked.
@@ -322,7 +289,7 @@ impl Assets {
         Ok(Asset {
             id: row.id,
             url: self.at(&address.to_string())?,
-            content_type: address.format.content_type(),
+            content_type: address.format.content_type().to_owned(),
             bytes: row.bytes,
             width: row.width,
             height: row.height,

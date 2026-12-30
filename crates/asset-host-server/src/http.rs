@@ -2,7 +2,7 @@
 
 use std::time::Duration;
 
-use asset_host_core::{Address, Refused};
+use asset_host_core::{About, Address, Asset, Refused};
 use axum::{
     Extension, Json, Router,
     body::Body,
@@ -17,7 +17,7 @@ use mbr_errors::ApiError;
 use serde::Deserialize;
 use uuid::Uuid;
 
-use crate::assets::{About, Asset, Assets, MAY_BE_KEPT, Person, Problem, key};
+use crate::assets::{Assets, MAY_BE_KEPT, Person, Problem, key};
 
 /// The longest wait for the next piece of an upload.
 const LONGEST_PAUSE: Duration = Duration::from_secs(30);

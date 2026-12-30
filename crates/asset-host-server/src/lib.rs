@@ -27,7 +27,7 @@ use sqlx::PgPool;
 use tower_http::{limit::RequestBodyLimitLayer, timeout::TimeoutLayer};
 use url::Url;
 
-pub use assets::{About, Asset, Assets, Generated, Person, Problem};
+pub use assets::{Assets, Person, Problem};
 
 /// The tables for assets. The sign-in grants bring their own.
 pub static MIGRATOR: Migrator = migrate!();

@@ -62,8 +62,12 @@ The secrets can come from files instead: add `_FILE` to the name, for instance
 ## 4. Start it
 
 ```sh
-docker compose up -d --build
+docker compose up -d
 ```
+
+This uses the published image. To stay on one build, set `ASSET_HOST_VERSION` in `.env` to one of the
+`sha-…` tags on the [package page](https://github.com/mbround18/asset-host/pkgs/container/asset-host).
+To update, run `docker compose pull` first. To build from the source instead, add `--build`.
 
 Services don't start by themselves after a reboot unless you set `RESTART_POLICY=unless-stopped` in
 `.env`. The server listens on `127.0.0.1:8080`; set `LISTEN` to change that. Point your proxy at it.
